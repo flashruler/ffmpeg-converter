@@ -1,0 +1,486 @@
+/* ------------------------------------------------------------------ */
+/*  App-specific styles                                                */
+/* ------------------------------------------------------------------ */
+
+.app-container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Header ---------------------------------------------------------- */
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+header h1 {
+  font-size: clamp(1.8rem, 5vw, 2.45rem);
+  line-height: 1.05;
+  margin: 0 0 10px;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text);
+  max-width: 520px;
+}
+
+.subtitle code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+/* Cards ----------------------------------------------------------- */
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.card h2 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.card-error {
+  border-color: var(--error-border);
+  background: var(--error-bg);
+}
+
+.card-error h2 {
+  color: var(--error-text);
+}
+
+.card-success {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+}
+
+.batch-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  color: var(--text);
+}
+
+.batch-summary strong {
+  color: var(--text-h);
+  font-size: 1.25rem;
+}
+
+.batch-status {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+/* File input ------------------------------------------------------ */
+
+.file-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.file-label-text {
+  flex: 1;
+  font-weight: 500;
+  color: var(--text-h);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-label input[type="file"]::file-selector-button {
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--btn-bg);
+  color: var(--text-h);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.file-label input[type="file"]::file-selector-button:hover {
+  background: var(--btn-hover);
+}
+
+.file-label input[type="file"]:disabled::file-selector-button {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin: 10px 0 0;
+  color: var(--text);
+  font-size: 0.78rem;
+}
+
+/* Job list -------------------------------------------------------- */
+
+.job-list {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.job-card {
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card-bg);
+}
+
+.job-card.job-error {
+  border-color: var(--error-border);
+  background: var(--error-bg);
+}
+
+.job-card.job-done {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+}
+
+.job-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.job-heading {
+  min-width: 0;
+}
+
+.job-heading h2 {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.job-heading p,
+.job-output-footer p {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 0.8rem;
+}
+
+.job-status {
+  flex: 0 0 auto;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.job-checking .job-status,
+.job-loading .job-status,
+.job-processing .job-status {
+  color: var(--accent);
+}
+
+.job-done .job-status {
+  color: var(--success-text);
+}
+
+.job-error .job-status {
+  color: var(--error-text);
+}
+
+.job-progress {
+  margin-top: 14px;
+}
+
+.job-progress p {
+  margin: 7px 0 0;
+  color: var(--text);
+  font-size: 0.8rem;
+}
+
+.job-error {
+  margin-top: 14px;
+}
+
+.job-error p {
+  margin: 0 0 10px;
+  color: var(--error-text);
+  overflow-wrap: anywhere;
+}
+
+.job-output {
+  margin-top: 14px;
+}
+
+.job-output .output-preview {
+  margin: 0;
+}
+
+.job-output-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.job-output-footer p {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* File details ---------------------------------------------------- */
+
+.file-details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.file-details dt {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.file-details dd {
+  margin: 0;
+  color: var(--text-h);
+  word-break: break-all;
+}
+
+/* Buttons --------------------------------------------------------- */
+
+.actions {
+  text-align: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    opacity 0.15s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-download {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: var(--success-border);
+}
+
+.btn-download:hover {
+  background: var(--success-border);
+  color: #fff;
+}
+
+.btn-retry {
+  padding: 7px 14px;
+  background: transparent;
+  color: var(--error-text);
+  border-color: var(--error-border);
+}
+
+.btn-retry:hover {
+  background: var(--error-border);
+  color: #fff;
+}
+
+/* Progress -------------------------------------------------------- */
+
+.progress-bar-container {
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.25s ease;
+}
+
+.progress-indeterminate {
+  width: 38%;
+  animation: progress-slide 1.15s ease-in-out infinite;
+}
+
+@keyframes progress-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(360%);
+  }
+}
+
+.progress-text {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+/* Output ---------------------------------------------------------- */
+
+.output-preview {
+  display: block;
+  width: 100%;
+  margin: 14px 0;
+  border-radius: 6px;
+  background: #08070b;
+  aspect-ratio: 16 / 9;
+}
+
+.output-size {
+  font-size: 0.88rem;
+  color: var(--text);
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Log ------------------------------------------------------------- */
+
+.log-section details {
+  font-size: 0.82rem;
+}
+
+.log-section summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text);
+  user-select: none;
+}
+
+.log-output {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  background: var(--code-bg);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  max-height: 240px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Footer ---------------------------------------------------------- */
+
+footer {
+  font-size: 0.82rem;
+  color: var(--text);
+  text-align: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+footer a {
+  color: var(--accent);
+}
+
+/* Responsive ------------------------------------------------------ */
+
+@media (max-width: 480px) {
+  .app-container {
+    padding: 16px 12px 32px;
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+  }
+
+  .file-details {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .file-details dt {
+    margin-top: 6px;
+  }
+
+  .job-header,
+  .job-output-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .job-status {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-indeterminate {
+    animation: none;
+    width: 100%;
+  }
+}

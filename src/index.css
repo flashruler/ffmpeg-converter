@@ -1,0 +1,91 @@
+/* ------------------------------------------------------------------ */
+/*  Global resets & CSS custom properties                              */
+/* ------------------------------------------------------------------ */
+
+:root {
+  /* Light palette */
+  --text: #5f5b6b;
+  --text-h: #0f0d14;
+  --bg: #f8f8fa;
+  --card-bg: #ffffff;
+  --border: #dcdce0;
+  --code-bg: #f0eff3;
+  --accent: #6c5ce7;
+  --accent-bg: rgba(108, 92, 231, 0.08);
+  --error-text: #b91c1c;
+  --error-bg: #fef2f2;
+  --error-border: #fca5a5;
+  --success-text: #166534;
+  --success-bg: #f0fdf4;
+  --success-border: #86efac;
+  --btn-bg: #e8e7ec;
+  --btn-hover: #dcdbe2;
+
+  --sans: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Consolas, monospace;
+
+  font: 16px/1.5 var(--sans);
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #a3a0b0;
+    --text-h: #eceaf0;
+    --bg: #141318;
+    --card-bg: #1d1b23;
+    --border: #2e2c38;
+    --code-bg: #25232d;
+    --accent: #a29bfe;
+    --accent-bg: rgba(162, 155, 254, 0.12);
+    --error-text: #fca5a5;
+    --error-bg: rgba(185, 28, 28, 0.15);
+    --error-border: #7f1d1d;
+    --success-text: #86efac;
+    --success-bg: rgba(22, 101, 52, 0.15);
+    --success-border: #166534;
+    --btn-bg: #2e2c38;
+    --btn-hover: #3a3846;
+  }
+}
+
+/* Reset ----------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+a {
+  color: var(--accent);
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
